@@ -4,13 +4,13 @@
 
 ## What is LaTeX?
 
-LaTeX (pronounced "LAY-tek" or "LAH-tek") is a system for typesetting documents, best known for producing clean mathematical notation. Donald Knuth created the underlying TeX engine in 1978, and Leslie Lamport built LaTeX on top of it in the 1980s to make it easier to use.
+LaTeX (pronounced “LAY-tek” or “LAH-tek”) is a system for typesetting documents, best known for producing clean mathematical notation. Donald Knuth created the underlying TeX engine in 1978, and Leslie Lamport built LaTeX on top of it in the 1980s to make it easier to use.
 
 Instead of clicking buttons as in a word processor, you write plain text and describe what you want with commands that start with a backslash. The system then works out the layout. For example, typing `\frac{1}{2}` produces a stacked fraction, and `\sqrt{x}` produces a square root sign over x.
 
 LaTeX is the standard way to write papers in mathematics, physics and computer science. Its math notation has also become the common language for writing formulas as plain text, used by Wikipedia, Stack Exchange, Jupyter notebooks and GitHub.
 
-For Markdown you need very little of it: only the math commands, not full LaTeX documents. You also don't need to install anything, because the site or app that displays your Markdown does the rendering.
+For Markdown you need very little of it: only the math commands, not full LaTeX documents. You also don’t need to install anything, because the site or app that displays your Markdown does the rendering.
 
 ## Overview
 
@@ -429,84 +429,240 @@ A lone `$` followed by a digit (`$12`) is not treated as math by Pandoc-style pa
 
 ## Cookbook
 
-Copy any block below into a `.md` file as-is; each is wrapped in `$$` and uses only commands supported by both MathJax and KaTeX.
+Each entry shows what to type in your `.md` file, followed by how it renders. Every formula uses only commands supported by both MathJax and KaTeX.
 
 ### Algebra
 
+**Quadratic formula**
+
 ```text
 $$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$
+```
 
+$$
+x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+$$
+
+**Binomial theorem**
+
+```text
 $$(x+y)^n = \sum_{k=0}^{n} \binom{n}{k} x^{n-k} y^k$$
+```
 
+$$
+(x+y)^n = \sum_{k=0}^{n} \binom{n}{k} x^{n-k} y^k
+$$
+
+**Logarithm of a product**
+
+```text
 $$\log_b(xy) = \log_b x + \log_b y$$
 ```
 
+$$
+\log_b(xy) = \log_b x + \log_b y
+$$
+
 ### Calculus
+
+**Definition of the derivative**
 
 ```text
 $$f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}$$
+```
 
+$$
+f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}
+$$
+
+**Fundamental theorem of calculus**
+
+```text
 $$\int_a^b f'(x)\,dx = f(b) - f(a)$$
+```
 
+$$
+\int_a^b f'(x)\,dx = f(b) - f(a)
+$$
+
+**Taylor series for eˣ**
+
+```text
 $$e^x = \sum_{n=0}^{\infty} \frac{x^n}{n!}$$
 ```
 
+$$
+e^x = \sum_{n=0}^{\infty} \frac{x^n}{n!}
+$$
+
 ### Linear algebra
+
+**Eigenvalue equation**
 
 ```text
 $$A\mathbf{x} = \lambda \mathbf{x}$$
+```
 
+$$
+A\mathbf{x} = \lambda \mathbf{x}
+$$
+
+**2×2 determinant**
+
+```text
 $$\det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc$$
+```
 
+$$
+\det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc
+$$
+
+**Euclidean norm**
+
+```text
 $$\lVert \mathbf{v} \rVert = \sqrt{\sum_{i=1}^{n} v_i^2}$$
 ```
 
+$$
+\lVert \mathbf{v} \rVert = \sqrt{\sum_{i=1}^{n} v_i^2}
+$$
+
 ### Probability and statistics
+
+**Bayes’ theorem**
 
 ```text
 $$P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}$$
+```
 
+$$
+P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}
+$$
+
+**Normal distribution**
+
+```text
 $$f(x) = \frac{1}{\sigma\sqrt{2\pi}} \exp\left( -\frac{(x-\mu)^2}{2\sigma^2} \right)$$
-
-$$\mathbb{E}[X] = \sum_{i} x_i\, p(x_i), \qquad \operatorname{Var}(X) = \mathbb{E}[X^2] - \mathbb{E}[X]^2$$
 ```
-
-### Machine learning
-
-```text
-$$\sigma(z) = \frac{1}{1 + e^{-z}}$$
-
-$$\operatorname{softmax}(\mathbf{z})_i = \frac{e^{z_i}}{\sum_{j=1}^{K} e^{z_j}}$$
-
-$$\mathcal{L}_{\text{MSE}} = \frac{1}{n} \sum_{i=1}^{n} \left( y_i - \hat{y}_i \right)^2$$
-
-$$\theta \leftarrow \theta - \eta \, \nabla_\theta \mathcal{L}(\theta)$$
-
-$$\operatorname{Attention}(Q, K, V) = \operatorname{softmax}\left( \frac{QK^\top}{\sqrt{d_k}} \right) V$$
-```
-
-### Physics
-
-```text
-$$E = mc^2$$
-
-$$\nabla \cdot \mathbf{E} = \frac{\rho}{\varepsilon_0}$$
-
-$$i\hbar \frac{\partial}{\partial t} \Psi(\mathbf{r}, t) = \hat{H} \Psi(\mathbf{r}, t)$$
-```
-
-### Finance
-
-```text
-$$FV = PV \left( 1 + \frac{r}{n} \right)^{nt}$$
-
-$$NPV = \sum_{t=0}^{T} \frac{C_t}{(1+r)^t}$$
-```
-
-Sample render of the normal distribution formula:
 
 $$
 f(x) = \frac{1}{\sigma\sqrt{2\pi}} \exp\left( -\frac{(x-\mu)^2}{2\sigma^2} \right)
+$$
+
+**Expectation and variance**
+
+```text
+$$\mathbb{E}[X] = \sum_{i} x_i\, p(x_i), \qquad \operatorname{Var}(X) = \mathbb{E}[X^2] - \mathbb{E}[X]^2$$
+```
+
+$$
+\mathbb{E}[X] = \sum_{i} x_i\, p(x_i), \qquad \operatorname{Var}(X) = \mathbb{E}[X^2] - \mathbb{E}[X]^2
+$$
+
+### Machine learning
+
+**Sigmoid**
+
+```text
+$$\sigma(z) = \frac{1}{1 + e^{-z}}$$
+```
+
+$$
+\sigma(z) = \frac{1}{1 + e^{-z}}
+$$
+
+**Softmax**
+
+```text
+$$\operatorname{softmax}(\mathbf{z})_i = \frac{e^{z_i}}{\sum_{j=1}^{K} e^{z_j}}$$
+```
+
+$$
+\operatorname{softmax}(\mathbf{z})_i = \frac{e^{z_i}}{\sum_{j=1}^{K} e^{z_j}}
+$$
+
+**Mean squared error**
+
+```text
+$$\mathcal{L}_{\text{MSE}} = \frac{1}{n} \sum_{i=1}^{n} \left( y_i - \hat{y}_i \right)^2$$
+```
+
+$$
+\mathcal{L}_{\text{MSE}} = \frac{1}{n} \sum_{i=1}^{n} \left( y_i - \hat{y}_i \right)^2
+$$
+
+**Gradient descent update**
+
+```text
+$$\theta \leftarrow \theta - \eta \, \nabla_\theta \mathcal{L}(\theta)$$
+```
+
+$$
+\theta \leftarrow \theta - \eta \, \nabla_\theta \mathcal{L}(\theta)
+$$
+
+**Scaled dot-product attention**
+
+```text
+$$\operatorname{Attention}(Q, K, V) = \operatorname{softmax}\left( \frac{QK^\top}{\sqrt{d_k}} \right) V$$
+```
+
+$$
+\operatorname{Attention}(Q, K, V) = \operatorname{softmax}\left( \frac{QK^\top}{\sqrt{d_k}} \right) V
+$$
+
+### Physics
+
+**Mass–energy equivalence**
+
+```text
+$$E = mc^2$$
+```
+
+$$
+E = mc^2
+$$
+
+**Gauss’s law**
+
+```text
+$$\nabla \cdot \mathbf{E} = \frac{\rho}{\varepsilon_0}$$
+```
+
+$$
+\nabla \cdot \mathbf{E} = \frac{\rho}{\varepsilon_0}
+$$
+
+**Schrödinger equation**
+
+```text
+$$i\hbar \frac{\partial}{\partial t} \Psi(\mathbf{r}, t) = \hat{H} \Psi(\mathbf{r}, t)$$
+```
+
+$$
+i\hbar \frac{\partial}{\partial t} \Psi(\mathbf{r}, t) = \hat{H} \Psi(\mathbf{r}, t)
+$$
+
+### Finance
+
+**Compound interest**
+
+```text
+$$FV = PV \left( 1 + \frac{r}{n} \right)^{nt}$$
+```
+
+$$
+FV = PV \left( 1 + \frac{r}{n} \right)^{nt}
+$$
+
+**Net present value**
+
+```text
+$$NPV = \sum_{t=0}^{T} \frac{C_t}{(1+r)^t}$$
+```
+
+$$
+NPV = \sum_{t=0}^{T} \frac{C_t}{(1+r)^t}
 $$
 
 ## Troubleshooting and cheat sheet
