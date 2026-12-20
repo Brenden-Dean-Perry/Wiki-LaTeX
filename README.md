@@ -27,7 +27,7 @@ The practical rule: write standard `amsmath`-style math and it will render in bo
 
 **How to use this wiki.** Delimiters and Platform support cover how math gets into a Markdown file and where it works. Core syntax through Text, fonts, accents and spacing teach the LaTeX math itself. Markdown pitfalls lists the traps specific to Markdown, Cookbook has copy-paste formulas, and the last section ends with a one-screen cheat sheet.
 
-Convention used below: grey `text` blocks show what you type in the `.md` file; the formula displayed after each one shows how it renders.
+Convention used below: grey `text` blocks show what you type in the `.md` file, and the formula displayed after each one shows how it renders. From Core syntax onward, display examples are written as ```` ```math ```` blocks because that form is safe on GitHub; on other platforms you can wrap the same formula in `$$ ... $$`.
 
 ## Delimiters: inline vs display math
 
@@ -117,11 +117,11 @@ Curly braces `{}` group anything longer than one character; forgetting them is t
 
 Example combining these:
 
-```text
-$$
+````text
+```math
 f(x) = \frac{x^{n+1} - 1}{\sqrt[3]{x_0^2 + 1}}
-$$
 ```
+````
 
 ```math
 f(x) = \frac{x^{n+1} - 1}{\sqrt[3]{x_0^2 + 1}}
@@ -141,7 +141,7 @@ Lowercase Greek is `\` plus the name; capitalise the first letter for uppercase.
 | β | `\beta` | κ | `\kappa` | τ | `\tau` |
 | γ / Γ | `\gamma`, `\Gamma` | λ / Λ | `\lambda`, `\Lambda` | υ / Υ | `\upsilon`, `\Upsilon` |
 | δ / Δ | `\delta`, `\Delta` | μ | `\mu` | ϕ / Φ | `\phi`, `\Phi` |
-| ε | `\epsilon` | ν | `\nu` | χ | `\chi` |
+| ϵ | `\epsilon` | ν | `\nu` | χ | `\chi` |
 | ζ | `\zeta` | ξ / Ξ | `\xi`, `\Xi` | ψ / Ψ | `\psi`, `\Psi` |
 | η | `\eta` | π / Π | `\pi`, `\Pi` | ω / Ω | `\omega`, `\Omega` |
 | θ / Θ | `\theta`, `\Theta` | ρ | `\rho` |  |  |
@@ -198,13 +198,13 @@ Limits attach with `_` (below) and `^` (above). In display math they sit above a
 | Derivative | `\frac{dy}{dx}`, `f'(x)`, `\dot{x}` |
 | Partial derivative | `\frac{\partial f}{\partial x}` |
 
-```text
-$$
+````text
+```math
 \sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}
 \qquad
 \int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}
-$$
 ```
+````
 
 ```math
 \sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}
@@ -232,11 +232,11 @@ Plain brackets stay one line tall; wrap them in `\left` … `\right` to make the
 | ‖ x ‖ | `\lVert x \rVert` | Norm |
 | ⌊ x ⌋, ⌈ x ⌉ | `\lfloor x \rfloor`, `\lceil x \rceil` | Floor, ceiling |
 
-```text
-$$
+````text
+```math
 \left( \frac{a}{b} \right)^2 \quad \text{vs} \quad (\frac{a}{b})^2
-$$
 ```
+````
 
 ```math
 \left( \frac{a}{b} \right)^2 \quad \text{vs} \quad (\frac{a}{b})^2
@@ -261,16 +261,16 @@ Inside these environments `&` separates columns and `\\` ends a row. The environ
 | `vmatrix` | \| \| (determinant) |
 | `Vmatrix` | ‖ ‖ |
 
-```text
-$$
+````text
+```math
 A = \begin{bmatrix}
   a_{11} & a_{12} & \cdots & a_{1n} \\
   a_{21} & a_{22} & \cdots & a_{2n} \\
   \vdots & \vdots & \ddots & \vdots \\
   a_{m1} & a_{m2} & \cdots & a_{mn}
 \end{bmatrix}
-$$
 ```
+````
 
 ```math
 A = \begin{bmatrix}
@@ -285,25 +285,25 @@ A = \begin{bmatrix}
 
 **Custom column alignment** uses `array` with `l`, `c`, `r` and `|` for vertical rules:
 
-```text
-$$
+````text
+```math
 \left[\begin{array}{cc|c}
   1 & 2 & 3 \\
   4 & 5 & 6
 \end{array}\right]
-$$
 ```
+````
 
 ### Piecewise functions
 
-```text
-$$
+````text
+```math
 |x| = \begin{cases}
   x  & \text{if } x \ge 0, \\
   -x & \text{if } x < 0.
 \end{cases}
-$$
 ```
+````
 
 ```math
 |x| = \begin{cases}
@@ -318,15 +318,15 @@ $$
 
 Use `aligned` inside `$$` for derivations: `&` marks the alignment point (usually just before `=`) and `\\` breaks the line.
 
-```text
-$$
+````text
+```math
 \begin{aligned}
 (a+b)^2 &= (a+b)(a+b) \\
         &= a^2 + ab + ba + b^2 \\
         &= a^2 + 2ab + b^2
 \end{aligned}
-$$
 ```
+````
 
 ```math
 \begin{aligned}
@@ -395,11 +395,11 @@ Math mode ignores spaces you type and sets letters in italic; these commands ove
 
 Example: the thin space `\,` adds a small gap before `dx` in an integral and between a number and its unit. The last pair shows the same mass with and without it.
 
-```text
-$$
+````text
+```math
 \int_0^1 x^2\,dx = \frac{1}{3} \qquad m = 5\,\mathrm{kg} \quad \text{vs.} \quad m = 5\mathrm{kg}
-$$
 ```
+````
 
 ```math
 \int_0^1 x^2\,dx = \frac{1}{3} \qquad m = 5\,\mathrm{kg} \quad \text{vs.} \quad m = 5\mathrm{kg}
@@ -407,7 +407,7 @@ $$
 
 ## Markdown pitfalls
 
-Most broken formulas in Markdown are not LaTeX errors: the Markdown parser runs first and rewrites characters before the math engine sees them. Obsidian, Jupyter and VS Code protect math from this. GitHub protects only \`\`\`math blocks and $\`...\`$: inside $...$ and $$...$$ it still applies Markdown's backslash escapes. Plain Markdown plus a MathJax script (kramdown, older Hugo, some blogs) protects nothing.
+Most broken formulas in Markdown are not LaTeX errors: the Markdown parser runs first and rewrites characters before the math engine sees them. Obsidian, Jupyter and VS Code protect math from this. GitHub protects only ```` ```math ```` blocks and ``$`...`$``: inside `$...$` and `$$...$$` it still applies Markdown's backslash escapes. Plain Markdown plus a MathJax script (kramdown, older Hugo, some blogs) protects nothing.
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
@@ -420,7 +420,7 @@ Most broken formulas in Markdown are not LaTeX errors: the Markdown parser runs 
 | Display block shows as a code block | Indented by 4+ spaces | Start `$$` at column 0 |
 | A line inside `$$` becomes a list or heading | Line begins with `-`, `+` or `#` | Move the symbol off the line start or put the whole formula on one line |
 | Formula shows as raw code | Wrapped in single backticks `` `$x$` `` | Remove the backticks (GitHub/GitLab: use ``$`x`$`` instead) |
-| On GitHub: thin spaces show as commas, braces vanish, matrix rows merge | GitHub removes the backslash from \\, \\; \\! \\{ \\} and turns a mid-line \\\\ into \\ inside $$...$$ and $...$ | Use a \`\`\`math block for display formulas and $\`...\`$ for inline ones |
+| On GitHub: thin spaces show as commas, braces vanish, matrix rows merge | GitHub removes the backslash from `\,` `\;` `\!` `\{` `\}` and turns a mid-line `\\` into `\` inside `$$...$$` and `$...$` | Use a ```` ```math ```` block for display formulas and ``$`...`$`` for inline ones |
 
 ### Dollar signs that are money
 
@@ -434,15 +434,17 @@ A lone `$` followed by a digit (`$12`) is not treated as math by Pandoc-style pa
 
 ## Cookbook
 
-Each entry shows what to type in your `.md` file, followed by how it renders. Every formula uses only commands supported by both MathJax and KaTeX. On GitHub, paste a formula into a ```` ```math ```` block instead of `$$` whenever it contains `\\`, `\,`, `\;` or braces (see Markdown pitfalls).
+Each entry shows what to type, followed by how it renders. The source is written as a ```` ```math ```` block, the form that works reliably on GitHub and GitLab; on other platforms (Obsidian, Jupyter, VS Code, Pandoc) wrap the same formula in `$$ ... $$` instead. Every formula uses only commands supported by both MathJax and KaTeX.
 
 ### Algebra
 
 **Quadratic formula**
 
-```text
-$$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$
+````text
+```math
+x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
 ```
+````
 
 ```math
 x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
@@ -450,9 +452,11 @@ x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
 
 **Binomial theorem**
 
-```text
-$$(x+y)^n = \sum_{k=0}^{n} \binom{n}{k} x^{n-k} y^k$$
+````text
+```math
+(x+y)^n = \sum_{k=0}^{n} \binom{n}{k} x^{n-k} y^k
 ```
+````
 
 ```math
 (x+y)^n = \sum_{k=0}^{n} \binom{n}{k} x^{n-k} y^k
@@ -460,9 +464,11 @@ $$(x+y)^n = \sum_{k=0}^{n} \binom{n}{k} x^{n-k} y^k$$
 
 **Logarithm of a product**
 
-```text
-$$\log_b(xy) = \log_b x + \log_b y$$
+````text
+```math
+\log_b(xy) = \log_b x + \log_b y
 ```
+````
 
 ```math
 \log_b(xy) = \log_b x + \log_b y
@@ -472,9 +478,11 @@ $$\log_b(xy) = \log_b x + \log_b y$$
 
 **Definition of the derivative**
 
-```text
-$$f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}$$
+````text
+```math
+f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}
 ```
+````
 
 ```math
 f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}
@@ -482,9 +490,11 @@ f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}
 
 **Fundamental theorem of calculus**
 
-```text
-$$\int_a^b f'(x)\,dx = f(b) - f(a)$$
+````text
+```math
+\int_a^b f'(x)\,dx = f(b) - f(a)
 ```
+````
 
 ```math
 \int_a^b f'(x)\,dx = f(b) - f(a)
@@ -492,9 +502,11 @@ $$\int_a^b f'(x)\,dx = f(b) - f(a)$$
 
 **Taylor series for eˣ**
 
-```text
-$$e^x = \sum_{n=0}^{\infty} \frac{x^n}{n!}$$
+````text
+```math
+e^x = \sum_{n=0}^{\infty} \frac{x^n}{n!}
 ```
+````
 
 ```math
 e^x = \sum_{n=0}^{\infty} \frac{x^n}{n!}
@@ -504,9 +516,11 @@ e^x = \sum_{n=0}^{\infty} \frac{x^n}{n!}
 
 **Eigenvalue equation**
 
-```text
-$$A\mathbf{x} = \lambda \mathbf{x}$$
+````text
+```math
+A\mathbf{x} = \lambda \mathbf{x}
 ```
+````
 
 ```math
 A\mathbf{x} = \lambda \mathbf{x}
@@ -514,9 +528,11 @@ A\mathbf{x} = \lambda \mathbf{x}
 
 **2×2 determinant**
 
-```text
-$$\det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc$$
+````text
+```math
+\det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc
 ```
+````
 
 ```math
 \det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc
@@ -524,9 +540,11 @@ $$\det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc$$
 
 **Euclidean norm**
 
-```text
-$$\lVert \mathbf{v} \rVert = \sqrt{\sum_{i=1}^{n} v_i^2}$$
+````text
+```math
+\lVert \mathbf{v} \rVert = \sqrt{\sum_{i=1}^{n} v_i^2}
 ```
+````
 
 ```math
 \lVert \mathbf{v} \rVert = \sqrt{\sum_{i=1}^{n} v_i^2}
@@ -536,9 +554,11 @@ $$\lVert \mathbf{v} \rVert = \sqrt{\sum_{i=1}^{n} v_i^2}$$
 
 **Bayes’ theorem**
 
-```text
-$$P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}$$
+````text
+```math
+P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}
 ```
+````
 
 ```math
 P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}
@@ -546,9 +566,11 @@ P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}
 
 **Normal distribution**
 
-```text
-$$f(x) = \frac{1}{\sigma\sqrt{2\pi}} \exp\left( -\frac{(x-\mu)^2}{2\sigma^2} \right)$$
+````text
+```math
+f(x) = \frac{1}{\sigma\sqrt{2\pi}} \exp\left( -\frac{(x-\mu)^2}{2\sigma^2} \right)
 ```
+````
 
 ```math
 f(x) = \frac{1}{\sigma\sqrt{2\pi}} \exp\left( -\frac{(x-\mu)^2}{2\sigma^2} \right)
@@ -556,9 +578,11 @@ f(x) = \frac{1}{\sigma\sqrt{2\pi}} \exp\left( -\frac{(x-\mu)^2}{2\sigma^2} \righ
 
 **Expectation and variance**
 
-```text
-$$\mathbb{E}[X] = \sum_{i} x_i\, p(x_i), \qquad \mathrm{Var}(X) = \mathbb{E}[X^2] - \mathbb{E}[X]^2$$
+````text
+```math
+\mathbb{E}[X] = \sum_{i} x_i\, p(x_i), \qquad \mathrm{Var}(X) = \mathbb{E}[X^2] - \mathbb{E}[X]^2
 ```
+````
 
 ```math
 \mathbb{E}[X] = \sum_{i} x_i\, p(x_i), \qquad \mathrm{Var}(X) = \mathbb{E}[X^2] - \mathbb{E}[X]^2
@@ -568,9 +592,11 @@ $$\mathbb{E}[X] = \sum_{i} x_i\, p(x_i), \qquad \mathrm{Var}(X) = \mathbb{E}[X^2
 
 **Sigmoid**
 
-```text
-$$\sigma(z) = \frac{1}{1 + e^{-z}}$$
+````text
+```math
+\sigma(z) = \frac{1}{1 + e^{-z}}
 ```
+````
 
 ```math
 \sigma(z) = \frac{1}{1 + e^{-z}}
@@ -578,9 +604,11 @@ $$\sigma(z) = \frac{1}{1 + e^{-z}}$$
 
 **Softmax**
 
-```text
-$$\mathrm{softmax}(\mathbf{z})_i = \frac{e^{z_i}}{\sum_{j=1}^{K} e^{z_j}}$$
+````text
+```math
+\mathrm{softmax}(\mathbf{z})_i = \frac{e^{z_i}}{\sum_{j=1}^{K} e^{z_j}}
 ```
+````
 
 ```math
 \mathrm{softmax}(\mathbf{z})_i = \frac{e^{z_i}}{\sum_{j=1}^{K} e^{z_j}}
@@ -588,9 +616,11 @@ $$\mathrm{softmax}(\mathbf{z})_i = \frac{e^{z_i}}{\sum_{j=1}^{K} e^{z_j}}$$
 
 **Mean squared error**
 
-```text
-$$\mathcal{L}_{\text{MSE}} = \frac{1}{n} \sum_{i=1}^{n} \left( y_i - \hat{y}_i \right)^2$$
+````text
+```math
+\mathcal{L}_{\text{MSE}} = \frac{1}{n} \sum_{i=1}^{n} \left( y_i - \hat{y}_i \right)^2
 ```
+````
 
 ```math
 \mathcal{L}_{\text{MSE}} = \frac{1}{n} \sum_{i=1}^{n} \left( y_i - \hat{y}_i \right)^2
@@ -598,9 +628,11 @@ $$\mathcal{L}_{\text{MSE}} = \frac{1}{n} \sum_{i=1}^{n} \left( y_i - \hat{y}_i \
 
 **Gradient descent update**
 
-```text
-$$\theta \leftarrow \theta - \eta \, \nabla_\theta \mathcal{L}(\theta)$$
+````text
+```math
+\theta \leftarrow \theta - \eta \, \nabla_\theta \mathcal{L}(\theta)
 ```
+````
 
 ```math
 \theta \leftarrow \theta - \eta \, \nabla_\theta \mathcal{L}(\theta)
@@ -608,9 +640,11 @@ $$\theta \leftarrow \theta - \eta \, \nabla_\theta \mathcal{L}(\theta)$$
 
 **Scaled dot-product attention**
 
-```text
-$$\mathrm{Attention}(Q, K, V) = \mathrm{softmax}\left( \frac{QK^\top}{\sqrt{d_k}} \right) V$$
+````text
+```math
+\mathrm{Attention}(Q, K, V) = \mathrm{softmax}\left( \frac{QK^\top}{\sqrt{d_k}} \right) V
 ```
+````
 
 ```math
 \mathrm{Attention}(Q, K, V) = \mathrm{softmax}\left( \frac{QK^\top}{\sqrt{d_k}} \right) V
@@ -620,9 +654,11 @@ $$\mathrm{Attention}(Q, K, V) = \mathrm{softmax}\left( \frac{QK^\top}{\sqrt{d_k}
 
 **Mass–energy equivalence**
 
-```text
-$$E = mc^2$$
+````text
+```math
+E = mc^2
 ```
+````
 
 ```math
 E = mc^2
@@ -630,9 +666,11 @@ E = mc^2
 
 **Gauss’s law**
 
-```text
-$$\nabla \cdot \mathbf{E} = \frac{\rho}{\varepsilon_0}$$
+````text
+```math
+\nabla \cdot \mathbf{E} = \frac{\rho}{\varepsilon_0}
 ```
+````
 
 ```math
 \nabla \cdot \mathbf{E} = \frac{\rho}{\varepsilon_0}
@@ -640,9 +678,11 @@ $$\nabla \cdot \mathbf{E} = \frac{\rho}{\varepsilon_0}$$
 
 **Schrödinger equation**
 
-```text
-$$i\hbar \frac{\partial}{\partial t} \Psi(\mathbf{r}, t) = \hat{H} \Psi(\mathbf{r}, t)$$
+````text
+```math
+i\hbar \frac{\partial}{\partial t} \Psi(\mathbf{r}, t) = \hat{H} \Psi(\mathbf{r}, t)
 ```
+````
 
 ```math
 i\hbar \frac{\partial}{\partial t} \Psi(\mathbf{r}, t) = \hat{H} \Psi(\mathbf{r}, t)
@@ -652,9 +692,11 @@ i\hbar \frac{\partial}{\partial t} \Psi(\mathbf{r}, t) = \hat{H} \Psi(\mathbf{r}
 
 **Compound interest**
 
-```text
-$$FV = PV \left( 1 + \frac{r}{n} \right)^{nt}$$
+````text
+```math
+FV = PV \left( 1 + \frac{r}{n} \right)^{nt}
 ```
+````
 
 ```math
 FV = PV \left( 1 + \frac{r}{n} \right)^{nt}
@@ -662,9 +704,11 @@ FV = PV \left( 1 + \frac{r}{n} \right)^{nt}
 
 **Net present value**
 
-```text
-$$NPV = \sum_{t=0}^{T} \frac{C_t}{(1+r)^t}$$
+````text
+```math
+NPV = \sum_{t=0}^{T} \frac{C_t}{(1+r)^t}
 ```
+````
 
 ```math
 NPV = \sum_{t=0}^{T} \frac{C_t}{(1+r)^t}
@@ -683,7 +727,7 @@ NPV = \sum_{t=0}^{T} \frac{C_t}{(1+r)^t}
 
 ### Reusable macros
 
-Define a shortcut once per file (works in MathJax and KaTeX, scope varies by renderer):
+Define a shortcut once and reuse it. This works in Jupyter, Obsidian and MathJax-based sites, but not on GitHub: GitHub does not process `\newcommand`, so the definitions and every formula that uses them show as errors or raw text.
 
 ```text
 $$
@@ -694,7 +738,7 @@ $$
 For all $x \in \R^n$, $\norm{x} \ge 0$.
 ```
 
-Some renderers (Jupyter, Obsidian) keep macros across the whole page; GitHub keeps them per block, so repeat the definitions where needed.
+Jupyter and Obsidian keep macros for the whole page. On GitHub, write the full command each time instead.
 
 ### One-screen cheat sheet
 
