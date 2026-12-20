@@ -376,7 +376,7 @@ Math mode ignores spaces you type and sets letters in italic; these commands ove
 | Look | You type | Look | You type |
 | --- | --- | --- | --- |
 | x̂ | `\hat{x}` | x̄ | `\bar{x}` |
-| x̃ | `\tilde{x}` | x⃗ | `\vec{x}` |
+| x̃ | `\tilde{x}` | arrow over x | `\vec{x}` |
 | ẋ / ẍ | `\dot{x}`, `\ddot{x}` | wide hat | `\widehat{xy}` |
 | overline | `\overline{AB}` | underline | `\underline{x}` |
 | brace over | `\overbrace{a+b}^{n}` | brace under | `\underbrace{a+b}_{n}` |
