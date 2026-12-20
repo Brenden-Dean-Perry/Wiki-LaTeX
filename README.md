@@ -27,7 +27,7 @@ The practical rule: write standard `amsmath`-style math and it will render in bo
 
 **How to use this wiki.** Delimiters and Platform support cover how math gets into a Markdown file and where it works. Core syntax through Text, fonts, accents and spacing teach the LaTeX math itself. Markdown pitfalls lists the traps specific to Markdown, Cookbook has copy-paste formulas, and the last section ends with a one-screen cheat sheet.
 
-Convention used below: grey `text` blocks show what you type in the `.md` file; the `$$` blocks that follow them render the same formula, so you can compare source and output.
+Convention used below: grey `text` blocks show what you type in the `.md` file; the formula displayed after each one shows how it renders.
 
 ## Delimiters: inline vs display math
 
@@ -66,9 +66,9 @@ x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
 
 Renders as:
 
-$$
+```math
 x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
-$$
+```
 
 **Spacing rules for `$`.** Most parsers follow Pandoc’s heuristic: the opening `$` must be followed by a non-space character, and the closing `$` must be preceded by a non-space character and not followed by a digit. So `$x$` works, `$ x $` often does not, and `$5 and $10` is not treated as math.
 
@@ -80,7 +80,7 @@ Dollar-sign math is the closest thing to a standard; the table shows what each c
 
 | Platform | Engine | Inline | Display | Setup needed |
 | --- | --- | --- | --- | --- |
-| [GitHub](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions) (README, issues, PRs, wikis) | MathJax | `$...$`, ``$`...`$`` | `$$...$$`, ```` ```math ```` | None |
+| [GitHub](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions) (README, issues, PRs, wikis) | MathJax | `$...$`, ``$`...`$`` | `$$...$$`, ```` ```math ```` | None, but prefer ```` ```math ```` and ``$`...`$``: `$$` loses some backslashes (see Markdown pitfalls) |
 | [GitLab](https://docs.gitlab.com/user/markdown/) | KaTeX | `$...$`, ``$`...`$`` | `$$...$$`, ```` ```math ```` | None (dollar syntax since 15.8) |
 | Obsidian | MathJax | `$...$` | `$$...$$` | None |
 | Jupyter / JupyterLab | MathJax | `$...$`, `\(...\)` | `$$...$$`, `\[...\]`, bare `\begin{align}` | None |
@@ -93,6 +93,8 @@ Dollar-sign math is the closest thing to a standard; the table shows what each c
 | Jekyll / GitHub Pages (kramdown) | MathJax | `$$...$$` (inline too) | `$$...$$` on its own line | Add the MathJax script to the layout |
 
 **Portability tip.** If a file must render in several places, stick to `$...$` and `$$...$$` on their own lines, and only use commands KaTeX supports — that combination works on every row above except plain kramdown.
+
+**GitHub exception.** On GitHub, put any display formula that contains `\\`, `\,`, `\;`, `\!` or `\{ \}` in a ```` ```math ```` block, and inline ones in ``$`...`$``. Inside `$$` GitHub strips those backslashes (see Markdown pitfalls).
 
 ## Core syntax
 
@@ -121,9 +123,9 @@ f(x) = \frac{x^{n+1} - 1}{\sqrt[3]{x_0^2 + 1}}
 $$
 ```
 
-$$
+```math
 f(x) = \frac{x^{n+1} - 1}{\sqrt[3]{x_0^2 + 1}}
-$$
+```
 
 Nested exponents need nested braces: `2^{2^{n}}`. A double superscript such as `x^2^3` is an error.
 
@@ -204,18 +206,18 @@ $$
 $$
 ```
 
-$$
+```math
 \sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}
 \qquad
 \int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}
-$$
+```
 
 **Tips**
 
 - Put `\,` before `dx` for the conventional thin space.
 - Force display-style limits inline with `\sum\limits_{i=1}^n`, or the whole inline formula with `\displaystyle`.
 - Multi-line limits: `\sum_{\substack{0 \le i \le m \\ 0 < j < n}}`.
-- Function names in upright type: `\sin`, `\cos`, `\tan`, `\log`, `\ln`, `\exp`, `\det`. For your own, use `\operatorname{argmax}`.
+- Function names in upright type: `\sin`, `\cos`, `\tan`, `\log`, `\ln`, `\exp`, `\det`. For your own, use `\mathrm{argmax}`. Avoid `\operatorname{...}` if the file will be read on GitHub: GitHub blocks that command and shows an error instead of the formula.
 
 ## Brackets and auto-sized delimiters
 
@@ -236,9 +238,9 @@ $$
 $$
 ```
 
-$$
+```math
 \left( \frac{a}{b} \right)^2 \quad \text{vs} \quad (\frac{a}{b})^2
-$$
+```
 
 **One-sided delimiters.** `\left` and `\right` must always pair up; use a dot for the invisible side: `\left. \frac{df}{dx} \right|_{x=0}`.
 
@@ -270,14 +272,14 @@ A = \begin{bmatrix}
 $$
 ```
 
-$$
+```math
 A = \begin{bmatrix}
   a_{11} & a_{12} & \cdots & a_{1n} \\
   a_{21} & a_{22} & \cdots & a_{2n} \\
   \vdots & \vdots & \ddots & \vdots \\
   a_{m1} & a_{m2} & \cdots & a_{mn}
 \end{bmatrix}
-$$
+```
 
 **Small inline matrix:** `\left(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\right)`.
 
@@ -303,12 +305,12 @@ $$
 $$
 ```
 
-$$
+```math
 |x| = \begin{cases}
   x  & \text{if } x \ge 0, \\
   -x & \text{if } x < 0.
 \end{cases}
-$$
+```
 
 **Markdown warning.** Some parsers turn `\\` into a single `\` before the math engine sees it, collapsing every row onto one line. If that happens, write `\\\\` or use the renderer’s protected syntax (``$`...`$`` or ```` ```math ````).
 
@@ -326,13 +328,13 @@ $$
 $$
 ```
 
-$$
+```math
 \begin{aligned}
 (a+b)^2 &= (a+b)(a+b) \\
         &= a^2 + ab + ba + b^2 \\
         &= a^2 + 2ab + b^2
 \end{aligned}
-$$
+```
 
 | Environment | Use it for | Inside `$$`? |
 | --- | --- | --- |
@@ -391,19 +393,21 @@ Math mode ignores spaces you type and sets letters in italic; these commands ove
 | `\qquad` | 2 em |  |
 | `\!` | negative thin | tightening `\int\!\!\int` |
 
+Example: the thin space `\,` adds a small gap before `dx` in an integral and between a number and its unit. The last pair shows the same mass with and without it.
+
 ```text
 $$
-F = m\,\vec{a}, \qquad \bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i \quad \text{(sample mean)}
+\int_0^1 x^2\,dx = \frac{1}{3} \qquad m = 5\,\mathrm{kg} \quad \text{vs.} \quad m = 5\mathrm{kg}
 $$
 ```
 
-$$
-F = m\,\vec{a}, \qquad \bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i \quad \text{(sample mean)}
-$$
+```math
+\int_0^1 x^2\,dx = \frac{1}{3} \qquad m = 5\,\mathrm{kg} \quad \text{vs.} \quad m = 5\mathrm{kg}
+```
 
 ## Markdown pitfalls
 
-Most broken formulas in Markdown are not LaTeX errors: the Markdown parser runs first and rewrites characters before the math engine sees them. Renderers with native math support (GitHub, GitLab, Obsidian, Jupyter, VS Code) protect math from this; plain Markdown plus a MathJax script (kramdown, older Hugo, some blogs) does not.
+Most broken formulas in Markdown are not LaTeX errors: the Markdown parser runs first and rewrites characters before the math engine sees them. Obsidian, Jupyter and VS Code protect math from this. GitHub protects only \`\`\`math blocks and $\`...\`$: inside $...$ and $$...$$ it still applies Markdown's backslash escapes. Plain Markdown plus a MathJax script (kramdown, older Hugo, some blogs) protects nothing.
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
@@ -416,6 +420,7 @@ Most broken formulas in Markdown are not LaTeX errors: the Markdown parser runs 
 | Display block shows as a code block | Indented by 4+ spaces | Start `$$` at column 0 |
 | A line inside `$$` becomes a list or heading | Line begins with `-`, `+` or `#` | Move the symbol off the line start or put the whole formula on one line |
 | Formula shows as raw code | Wrapped in single backticks `` `$x$` `` | Remove the backticks (GitHub/GitLab: use ``$`x`$`` instead) |
+| On GitHub: thin spaces show as commas, braces vanish, matrix rows merge | GitHub removes the backslash from \\, \\; \\! \\{ \\} and turns a mid-line \\\\ into \\ inside $$...$$ and $...$ | Use a \`\`\`math block for display formulas and $\`...\`$ for inline ones |
 
 ### Dollar signs that are money
 
@@ -429,7 +434,7 @@ A lone `$` followed by a digit (`$12`) is not treated as math by Pandoc-style pa
 
 ## Cookbook
 
-Each entry shows what to type in your `.md` file, followed by how it renders. Every formula uses only commands supported by both MathJax and KaTeX.
+Each entry shows what to type in your `.md` file, followed by how it renders. Every formula uses only commands supported by both MathJax and KaTeX. On GitHub, paste a formula into a ```` ```math ```` block instead of `$$` whenever it contains `\\`, `\,`, `\;` or braces (see Markdown pitfalls).
 
 ### Algebra
 
@@ -439,9 +444,9 @@ Each entry shows what to type in your `.md` file, followed by how it renders. Ev
 $$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$
 ```
 
-$$
+```math
 x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
-$$
+```
 
 **Binomial theorem**
 
@@ -449,9 +454,9 @@ $$
 $$(x+y)^n = \sum_{k=0}^{n} \binom{n}{k} x^{n-k} y^k$$
 ```
 
-$$
+```math
 (x+y)^n = \sum_{k=0}^{n} \binom{n}{k} x^{n-k} y^k
-$$
+```
 
 **Logarithm of a product**
 
@@ -459,9 +464,9 @@ $$
 $$\log_b(xy) = \log_b x + \log_b y$$
 ```
 
-$$
+```math
 \log_b(xy) = \log_b x + \log_b y
-$$
+```
 
 ### Calculus
 
@@ -471,9 +476,9 @@ $$
 $$f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}$$
 ```
 
-$$
+```math
 f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}
-$$
+```
 
 **Fundamental theorem of calculus**
 
@@ -481,9 +486,9 @@ $$
 $$\int_a^b f'(x)\,dx = f(b) - f(a)$$
 ```
 
-$$
+```math
 \int_a^b f'(x)\,dx = f(b) - f(a)
-$$
+```
 
 **Taylor series for eˣ**
 
@@ -491,9 +496,9 @@ $$
 $$e^x = \sum_{n=0}^{\infty} \frac{x^n}{n!}$$
 ```
 
-$$
+```math
 e^x = \sum_{n=0}^{\infty} \frac{x^n}{n!}
-$$
+```
 
 ### Linear algebra
 
@@ -503,9 +508,9 @@ $$
 $$A\mathbf{x} = \lambda \mathbf{x}$$
 ```
 
-$$
+```math
 A\mathbf{x} = \lambda \mathbf{x}
-$$
+```
 
 **2×2 determinant**
 
@@ -513,9 +518,9 @@ $$
 $$\det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc$$
 ```
 
-$$
+```math
 \det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc
-$$
+```
 
 **Euclidean norm**
 
@@ -523,9 +528,9 @@ $$
 $$\lVert \mathbf{v} \rVert = \sqrt{\sum_{i=1}^{n} v_i^2}$$
 ```
 
-$$
+```math
 \lVert \mathbf{v} \rVert = \sqrt{\sum_{i=1}^{n} v_i^2}
-$$
+```
 
 ### Probability and statistics
 
@@ -535,9 +540,9 @@ $$
 $$P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}$$
 ```
 
-$$
+```math
 P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}
-$$
+```
 
 **Normal distribution**
 
@@ -545,19 +550,19 @@ $$
 $$f(x) = \frac{1}{\sigma\sqrt{2\pi}} \exp\left( -\frac{(x-\mu)^2}{2\sigma^2} \right)$$
 ```
 
-$$
+```math
 f(x) = \frac{1}{\sigma\sqrt{2\pi}} \exp\left( -\frac{(x-\mu)^2}{2\sigma^2} \right)
-$$
+```
 
 **Expectation and variance**
 
 ```text
-$$\mathbb{E}[X] = \sum_{i} x_i\, p(x_i), \qquad \operatorname{Var}(X) = \mathbb{E}[X^2] - \mathbb{E}[X]^2$$
+$$\mathbb{E}[X] = \sum_{i} x_i\, p(x_i), \qquad \mathrm{Var}(X) = \mathbb{E}[X^2] - \mathbb{E}[X]^2$$
 ```
 
-$$
-\mathbb{E}[X] = \sum_{i} x_i\, p(x_i), \qquad \operatorname{Var}(X) = \mathbb{E}[X^2] - \mathbb{E}[X]^2
-$$
+```math
+\mathbb{E}[X] = \sum_{i} x_i\, p(x_i), \qquad \mathrm{Var}(X) = \mathbb{E}[X^2] - \mathbb{E}[X]^2
+```
 
 ### Machine learning
 
@@ -567,19 +572,19 @@ $$
 $$\sigma(z) = \frac{1}{1 + e^{-z}}$$
 ```
 
-$$
+```math
 \sigma(z) = \frac{1}{1 + e^{-z}}
-$$
+```
 
 **Softmax**
 
 ```text
-$$\operatorname{softmax}(\mathbf{z})_i = \frac{e^{z_i}}{\sum_{j=1}^{K} e^{z_j}}$$
+$$\mathrm{softmax}(\mathbf{z})_i = \frac{e^{z_i}}{\sum_{j=1}^{K} e^{z_j}}$$
 ```
 
-$$
-\operatorname{softmax}(\mathbf{z})_i = \frac{e^{z_i}}{\sum_{j=1}^{K} e^{z_j}}
-$$
+```math
+\mathrm{softmax}(\mathbf{z})_i = \frac{e^{z_i}}{\sum_{j=1}^{K} e^{z_j}}
+```
 
 **Mean squared error**
 
@@ -587,9 +592,9 @@ $$
 $$\mathcal{L}_{\text{MSE}} = \frac{1}{n} \sum_{i=1}^{n} \left( y_i - \hat{y}_i \right)^2$$
 ```
 
-$$
+```math
 \mathcal{L}_{\text{MSE}} = \frac{1}{n} \sum_{i=1}^{n} \left( y_i - \hat{y}_i \right)^2
-$$
+```
 
 **Gradient descent update**
 
@@ -597,19 +602,19 @@ $$
 $$\theta \leftarrow \theta - \eta \, \nabla_\theta \mathcal{L}(\theta)$$
 ```
 
-$$
+```math
 \theta \leftarrow \theta - \eta \, \nabla_\theta \mathcal{L}(\theta)
-$$
+```
 
 **Scaled dot-product attention**
 
 ```text
-$$\operatorname{Attention}(Q, K, V) = \operatorname{softmax}\left( \frac{QK^\top}{\sqrt{d_k}} \right) V$$
+$$\mathrm{Attention}(Q, K, V) = \mathrm{softmax}\left( \frac{QK^\top}{\sqrt{d_k}} \right) V$$
 ```
 
-$$
-\operatorname{Attention}(Q, K, V) = \operatorname{softmax}\left( \frac{QK^\top}{\sqrt{d_k}} \right) V
-$$
+```math
+\mathrm{Attention}(Q, K, V) = \mathrm{softmax}\left( \frac{QK^\top}{\sqrt{d_k}} \right) V
+```
 
 ### Physics
 
@@ -619,9 +624,9 @@ $$
 $$E = mc^2$$
 ```
 
-$$
+```math
 E = mc^2
-$$
+```
 
 **Gauss’s law**
 
@@ -629,9 +634,9 @@ $$
 $$\nabla \cdot \mathbf{E} = \frac{\rho}{\varepsilon_0}$$
 ```
 
-$$
+```math
 \nabla \cdot \mathbf{E} = \frac{\rho}{\varepsilon_0}
-$$
+```
 
 **Schrödinger equation**
 
@@ -639,9 +644,9 @@ $$
 $$i\hbar \frac{\partial}{\partial t} \Psi(\mathbf{r}, t) = \hat{H} \Psi(\mathbf{r}, t)$$
 ```
 
-$$
+```math
 i\hbar \frac{\partial}{\partial t} \Psi(\mathbf{r}, t) = \hat{H} \Psi(\mathbf{r}, t)
-$$
+```
 
 ### Finance
 
@@ -651,9 +656,9 @@ $$
 $$FV = PV \left( 1 + \frac{r}{n} \right)^{nt}$$
 ```
 
-$$
+```math
 FV = PV \left( 1 + \frac{r}{n} \right)^{nt}
-$$
+```
 
 **Net present value**
 
@@ -661,9 +666,9 @@ $$
 $$NPV = \sum_{t=0}^{T} \frac{C_t}{(1+r)^t}$$
 ```
 
-$$
+```math
 NPV = \sum_{t=0}^{T} \frac{C_t}{(1+r)^t}
-$$
+```
 
 ## Troubleshooting and cheat sheet
 
